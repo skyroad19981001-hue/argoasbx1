@@ -1345,6 +1345,16 @@ echo "Argo：未启用"
 fi
 }
 cip(){
+if [ -z "$cdnip1" ] || [ -z "$cdnip2" ]; then
+if [ -n "$cfip" ]; then
+set -- $cfip
+cdnip1="$1"
+cdnip2="$2"
+else
+cdnip1="yx3.991376.xyz"
+cdnip2="yx8.991376.xyz"
+fi
+fi
 ipbest(){
 serip=$( (command -v curl >/dev/null 2>&1 && (curl -s4m5 -k "$v46url" 2>/dev/null || curl -s6m5 -k "$v46url" 2>/dev/null) ) || (command -v wget >/dev/null 2>&1 && (timeout 3 wget -4 -qO- --tries=2 "$v46url" 2>/dev/null || timeout 3 wget -6 -qO- --tries=2 "$v46url" 2>/dev/null) ) )
 if echo "$serip" | grep -q ':'; then
