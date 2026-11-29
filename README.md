@@ -1,12 +1,12 @@
-## Argosbx一键脚本：极简轻量快速(26.11.22)
+## Argosbx一键脚本：极简轻量快速(26.11.30)
 ---------------------------------------
 
 #### 1、基于Sing-box + Xray + Cloudflared-Argo 三内核自动分配
 Sing-box + Xray + Cloudflared-Argo三内核从官方源拉取.非第三方
 #### 2、支持Linux类主流VPS系统（建议最新版系统），SSH脚本支持非root环境运行。
 #### 3、客户端支持方面，各类单协议分享、clash/mihomo/singbox聚合订阅分享都可支持
-
-#### 3、所有代理协议都无需域名（除了argo固定隧道、IP端口CDN），支持单个或多个代理协议任意组合并快速重置更换
+#### 4、argo tunnels 支持TCP/UDP(quic)
+#### 5、所有代理协议都无需域名（除了argo固定隧道、IP端口CDN），支持单个或多个代理协议任意组合并快速重置更换
 【 已支持：AnyTLS、Any-reality、Vless-xhttp-reality-vison-enc、Vless-tcp-reality-vision、Vless-xhttp-vison-enc、Vless-ws-vision-enc、Shadowsocks-2022、Vmess-ws、Socks5、Hysteria2、Tuic、Argo临时/固定隧道支持Vless-ws-vision-enc或Vmess-ws 】
 
 #### 9、Argosbx客户端推荐：
