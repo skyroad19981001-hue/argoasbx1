@@ -65,8 +65,62 @@ echo "双栈VPS显示IPv4/IPv6节点配置命令：ippz=4或6 agsbx list 【或�
 echo "---------------------------------------------------------"
 echo
 }
+# 完整启动命令：安装/rep 成功时把本次参数存到 $HOME/agsbx/startcmd.log，agsbx list 直接显示，不用翻历史记录或记事本
+savestartcmd(){
+local v val cmd=""
+for v in uuid vlpt vmpt vwpt hypt tupt xhpt vxpt anpt sspt arpt sopt warp reym cdnym argo agn agk agqc hyym cftk ippz name oap hyjpt sub subid subpt; do
+val="${!v}"
+[ -n "$val" ] && cmd="$cmd $v=\"$val\""
+done
+[ "$alns" = yes ] && cmd="$cmd alns=\"y\""
+# 端口没传参时脚本会随机生成，用实际生效的端口为准
+[ -z "$vxpt" ] && [ -n "$port_vx" ] && cmd="$cmd vxpt=$port_vx"
+[ -z "$hypt" ] && [ -n "$port_hy2" ] && cmd="$cmd hypt=$port_hy2"
+[ -z "$vmpt" ] && [ -n "$port_vm_ws" ] && cmd="$cmd vmpt=$port_vm_ws"
+[ -z "$vwpt" ] && [ -n "$port_vw" ] && cmd="$cmd vwpt=$port_vw"
+[ -z "$vlpt" ] && [ -n "$port_vl_re" ] && cmd="$cmd vlpt=$port_vl_re"
+[ -z "$tupt" ] && [ -n "$port_tu" ] && cmd="$cmd tupt=$port_tu"
+[ -z "$xhpt" ] && [ -n "$port_xh" ] && cmd="$cmd xhpt=$port_xh"
+[ -z "$uuid" ] && [ -s "$HOME/agsbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/agsbx/uuid)\""
+[ -n "$cmd" ] && echo "${cmd# } bash <(curl -Ls $agsbxurl) rep" > "$HOME/agsbx/startcmd.log"
+}
+# agsbx list 显示完整启动命令；老安装没有保存过时，按已保存文件重建（hyjpt 等未记录参数不在内）
+showstartcmd(){
+if [ -s "$HOME/agsbx/startcmd.log" ]; then
+echo "**********************************************************"
+echo "完整启动命令（直接复制可重复执行）："
+cat "$HOME/agsbx/startcmd.log"
+echo "**********************************************************"
+else
+local cmd="" vlvm ap
+[ -s "$HOME/agsbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/agsbx/uuid)\""
+[ -s "$HOME/agsbx/port_vx" ] && cmd="$cmd vxpt=$(cat $HOME/agsbx/port_vx)"
+[ -s "$HOME/agsbx/port_hy2" ] && cmd="$cmd hypt=$(cat $HOME/agsbx/port_hy2)"
+[ -s "$HOME/agsbx/port_vm_ws" ] && cmd="$cmd vmpt=$(cat $HOME/agsbx/port_vm_ws)"
+[ -s "$HOME/agsbx/port_vw" ] && cmd="$cmd vwpt=$(cat $HOME/agsbx/port_vw)"
+[ -s "$HOME/agsbx/name" ] && cmd="$cmd name=\"$(cat $HOME/agsbx/name)\""
+[ -s "$HOME/agsbx/sbargoym.log" ] && cmd="$cmd agn=\"$(cat $HOME/agsbx/sbargoym.log)\""
+[ -s "$HOME/agsbx/sbargotoken.log" ] && cmd="$cmd agk=\"$(cat $HOME/agsbx/sbargotoken.log)\""
+vlvm=$(cat "$HOME/agsbx/vlvm" 2>/dev/null)
+case "$vlvm" in
+Vmess) cmd="$cmd argo=\"vmpt\"" ;;
+Vless) cmd="$cmd argo=\"vwpt\"" ;;
+Vlessxh) cmd="$cmd argo=\"vxpt\"" ;;
+esac
+ap=$(cat "$HOME/agsbx/argoproto" 2>/dev/null)
+[ "$ap" = dual ] || [ "$ap" = quic ] && cmd="$cmd agqc=\"$ap\""
+[ -s "$HOME/agsbx/subtoken.log" ] && cmd="$cmd sub=\"y\" subid=\"$(cat $HOME/agsbx/subtoken.log)\""
+[ -s "$HOME/agsbx/subport.log" ] && cmd="$cmd subpt=$(cat $HOME/agsbx/subport.log)"
+if [ -n "$cmd" ]; then
+echo "**********************************************************"
+echo "完整启动命令（按已保存文件重建；hyjpt 等未记录参数不在内，下次 rep 后自动保存完整版）："
+echo "${cmd# } bash <(curl -Ls $agsbxurl) rep"
+echo "**********************************************************"
+fi
+fi
+}
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-echo "当前版本：V26.11.30"
+echo "当前版本：V26.12.05"
 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
 hostname=$(uname -a | awk '{print $2}')
 op=$(cat /etc/redhat-release 2>/dev/null || cat /etc/os-release 2>/dev/null | grep -i pretty_name | cut -d \" -f2)
@@ -2311,6 +2365,8 @@ echo
 echo "---------------------------------------------------------"
 echo "聚合节点信息，请进入 $HOME/agsbx/jhsub.txt 文件目录查看或者运行 cat $HOME/agsbx/jhsub.txt 查看"
 echo "========================================================="
+showstartcmd
+echo
 echo "相关快捷方式如下：(首次安装成功后需重连SSH，agsbx快捷方式才可生效；如未生效，请使用主脚本)"
 showmode
 }
@@ -2597,6 +2653,7 @@ rc-service iptables save >/dev/null 2>&1
 rc-service ip6tables save >/dev/null 2>&1
 fi
 fi
+savestartcmd
 cip
 echo
 else
