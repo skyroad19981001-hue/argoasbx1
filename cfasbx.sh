@@ -54,18 +54,18 @@ v46url="https://icanhazip.com"
 agsbxurl="https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh"
 showmode(){
 echo "主脚本：bash <(curl -Ls https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh) 或 bash <(wget -qO- https://raw.githubusercontent.com/skyroad19981001-hue/cfasbx/main/cfasbx.sh)"
-echo "显示节点信息命令：agsbx list 【或者】 主脚本 list"
-echo "重置变量组命令：自定义各种协议变量组 agsbx rep 【或者】 自定义各种协议变量组 主脚本 rep"
+echo "显示节点信息命令：cfasbx list 【或者】 主脚本 list"
+echo "重置变量组命令：自定义各种协议变量组 cfasbx rep 【或者】 自定义各种协议变量组 主脚本 rep"
 echo "更新脚本命令：原已安装的自定义各种协议变量组 主脚本 rep"
-echo "更新Xray或Singbox内核命令：agsbx upx或ups 【或者】 主脚本 upx或ups"
-echo "更新Argo(cloudflared)命令：agsbx upa [可选版本号] 【或者】 主脚本 upa [可选版本号]（只替换程序，不改密钥/域名/token）"
-echo "重启脚本命令：agsbx res 【或者】 主脚本 res"
-echo "卸载脚本命令：agsbx del 【或者】 主脚本 del"
-echo "双栈VPS显示IPv4/IPv6节点配置命令：ippz=4或6 agsbx list 【或者】 ippz=4或6 主脚本 list"
+echo "更新Xray或Singbox内核命令：cfasbx upx或ups 【或者】 主脚本 upx或ups"
+echo "更新Argo(cloudflared)命令：cfasbx upa [可选版本号] 【或者】 主脚本 upa [可选版本号]（只替换程序，不改密钥/域名/token）"
+echo "重启脚本命令：cfasbx res 【或者】 主脚本 res"
+echo "卸载脚本命令：cfasbx del 【或者】 主脚本 del"
+echo "双栈VPS显示IPv4/IPv6节点配置命令：ippz=4或6 cfasbx list 【或者】 ippz=4或6 主脚本 list"
 echo "---------------------------------------------------------"
 echo
 }
-# 完整启动命令：安装/rep 成功时把本次参数存到 $HOME/agsbx/startcmd.log，agsbx list 直接显示，不用翻历史记录或记事本
+# 完整启动命令：安装/rep 成功时把本次参数存到 $HOME/agsbx/startcmd.log，cfasbx list 直接显示，不用翻历史记录或记事本
 savestartcmd(){
 local v val cmd=""
 for v in uuid vlpt vmpt vwpt hypt tupt xhpt vxpt anpt sspt arpt sopt warp reym cdnym argo agn agk agqc hyym cftk ippz name oap hyjpt sub subid subpt; do
@@ -84,7 +84,7 @@ done
 [ -z "$uuid" ] && [ -s "$HOME/agsbx/uuid" ] && cmd="$cmd uuid=\"$(cat $HOME/agsbx/uuid)\""
 [ -n "$cmd" ] && echo "${cmd# } bash <(curl -Ls $agsbxurl) rep" > "$HOME/agsbx/startcmd.log"
 }
-# agsbx list 显示完整启动命令；老安装没有保存过时，按已保存文件重建（hyjpt 等未记录参数不在内）
+# cfasbx list 显示完整启动命令；老安装没有保存过时，按已保存文件重建（hyjpt 等未记录参数不在内）
 showstartcmd(){
 if [ -s "$HOME/agsbx/startcmd.log" ]; then
 echo "**********************************************************"
@@ -1315,12 +1315,12 @@ echo
 if find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' || pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1 ; then
 [ -f ~/.bashrc ] || touch ~/.bashrc
 sed -i '/agsbx/d' ~/.bashrc
-SCRIPT_PATH="$HOME/bin/agsbx"
+SCRIPT_PATH="$HOME/bin/cfasbx"
 mkdir -p "$HOME/bin"
 (command -v curl >/dev/null 2>&1 && curl -sL "$agsbxurl" -o "$SCRIPT_PATH") || (command -v wget >/dev/null 2>&1 && wget -qO "$SCRIPT_PATH" "$agsbxurl")
 chmod +x "$SCRIPT_PATH"
 if ! pidof systemd >/dev/null 2>&1 && ! command -v rc-service >/dev/null 2>&1; then
-echo "if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' && ! pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1; then echo '检测到系统可能中断过，或者变量格式错误？建议在SSH对话框输入 reboot 重启下服务器。现在自动执行Cfasbx脚本的节点恢复操作，请稍等……'; sleep 6; export cdnym=\"${cdnym}\" name=\"${name}\" ippz=\"${ippz}\" argo=\"${argo}\" uuid=\"${uuid}\" $wap=\"${warp}\" $xhp=\"${port_xh}\" $vxp=\"${port_vx}\" $ssp=\"${port_ss}\" $sop=\"${port_so}\" $anp=\"${port_an}\" $arp=\"${port_ar}\" $vlp=\"${port_vl_re}\" $vwp=\"${port_vw}\" $vmp=\"${port_vm_ws}\" $hyp=\"${port_hy2}\" $tup=\"${port_tu}\" reym=\"${ym_vl_re}\" agn=\"${ARGO_DOMAIN}\" agk=\"${ARGO_AUTH}\"; bash "$HOME/bin/agsbx"; fi" >> ~/.bashrc
+echo "if ! find /proc/*/exe -type l 2>/dev/null | grep -E '/proc/[0-9]+/exe' | xargs -r readlink 2>/dev/null | grep -Eq 'agsbx/(s|x)' && ! pgrep -f 'agsbx/(s|x)' >/dev/null 2>&1; then echo '检测到系统可能中断过，或者变量格式错误？建议在SSH对话框输入 reboot 重启下服务器。现在自动执行Cfasbx脚本的节点恢复操作，请稍等……'; sleep 6; export cdnym=\"${cdnym}\" name=\"${name}\" ippz=\"${ippz}\" argo=\"${argo}\" uuid=\"${uuid}\" $wap=\"${warp}\" $xhp=\"${port_xh}\" $vxp=\"${port_vx}\" $ssp=\"${port_ss}\" $sop=\"${port_so}\" $anp=\"${port_an}\" $arp=\"${port_ar}\" $vlp=\"${port_vl_re}\" $vwp=\"${port_vw}\" $vmp=\"${port_vm_ws}\" $hyp=\"${port_hy2}\" $tup=\"${port_tu}\" reym=\"${ym_vl_re}\" agn=\"${ARGO_DOMAIN}\" agk=\"${ARGO_AUTH}\"; bash "$HOME/bin/cfasbx"; fi" >> ~/.bashrc
 fi
 sed -i '/export PATH="\$HOME\/bin:\$PATH"/d' ~/.bashrc
 echo 'export PATH="$HOME/bin:$PATH"' >> "$HOME/.bashrc"
@@ -1354,12 +1354,12 @@ cat > /etc/local.d/alpinecfasbx.start <<EOF
 sleep 10
 nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:\$(cat $HOME/agsbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol ${argoproto_main} > $HOME/agsbx/argo.log 2>&1 &
 sleep 10
-HOME="$HOME" $HOME/bin/agsbx list >/dev/null 2>&1
+HOME="$HOME" $HOME/bin/cfasbx list >/dev/null 2>&1
 EOF
 chmod +x /etc/local.d/alpinecfasbx.start
 rc-update add local default >/dev/null 2>&1
 else
-echo '@reboot sleep 10 && /bin/bash -c "nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:$(cat $HOME/agsbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/agsbx/argo.log 2>&1 & sleep 10 && bash $HOME/bin/agsbx list >/dev/null 2>&1"' >> /tmp/crontab.tmp
+echo '@reboot sleep 10 && /bin/bash -c "nohup $HOME/agsbx/cloudflared tunnel --url http://localhost:$(cat $HOME/agsbx/argoport.log) --edge-ip-version auto --no-autoupdate --protocol $(cat $HOME/agsbx/argoproto 2>/dev/null | sed "s/^dual$/http2/" || echo http2) > $HOME/agsbx/argo.log 2>&1 & sleep 10 && bash $HOME/bin/cfasbx list >/dev/null 2>&1"' >> /tmp/crontab.tmp
 fi
 fi
 fi
@@ -2382,7 +2382,7 @@ sed -i '/agsbx\/cloudflared/d' /tmp/crontab.tmp
 sed -i '/websbx/d' /tmp/crontab.tmp
 crontab /tmp/crontab.tmp >/dev/null 2>&1
 rm /tmp/crontab.tmp
-rm -rf  "$HOME/bin/agsbx"
+rm -rf  "$HOME/bin/cfasbx"
 if pidof systemd >/dev/null 2>&1; then
 for svc in xr sb argo argo-quic; do
 systemctl stop "$svc" >/dev/null 2>&1
